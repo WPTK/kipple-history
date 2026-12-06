@@ -494,3 +494,11 @@ closed 2026-10-05) shipped, and the roadmap items now live in issue #207 and mil
 - What shaped it: #860 (Browser UAT gazette-place G4 setup) was a flawed test premise, fixed in #867; `/code-review high` on `v1.5.1..main` found no blockers (two nits: an unreachable `us != 0` branch in `normalizeTS`, two over-long comments).
 - Gates on the tagged commit: Go tests twice, fuzz (local and CI), web tests, changelog check, starter feeds, Browser UAT in three engines, all green. Migration rehearsal on a copy of the live snapshot: schema 19 to 21 in about 0.3 s, `integrity_check` ok. By-hand screen walk at 375 and 1280 px found one defect (#869, Your year says "Nothing read" when the browser date is behind the stats time zone; pre-existing, not a blocker). The phone-size shakedown (Suite 6) was not run.
 - See [diary/2026-10-27.md](diary/2026-10-27.md).
+
+## `v1.8.1` (2026-12-05 21:25 ET, `271e3804`, release commit in #976, schema 25)
+
+- What shipped: the fixes for seven problems met reading in Safari on an iPhone in a browser tab (Kipple #965 to #971), as one pull request. Tag at 21:07, GitHub Release at 21:23, deployed to the server by signed image digest at 21:25: healthy, no migration, 0 WARN and 0 ERROR, memory 24 MiB. Rollback is the 1.8.0 image by digest on the same database.
+- What shaped it: WebKit failed a new focus-ring flow on an engine fault (bug 316027), the release fuzz run found an old Atom binary-text bug, and a later WebKit timeout was a runner stall. All three are in [CHALLENGES.md](CHALLENGES.md) items 95 to 97.
+- Gates on the tagged commit: tests, multi-arch image, scan, smoke test and signature all green. The phone-size release walk (five iPhone sizes, both orientations, WebKit) found six findings, one P2 and five P3, none new above P3.
+- Size: 173 files changed, 11,774 insertions and 1,558 deletions. 19 follow-up issues (Kipple #981 to #999) in the milestone "Follow-ups from 1.8.1".
+- See [diary/2026-12-05.md](diary/2026-12-05.md).

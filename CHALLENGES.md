@@ -889,3 +889,10 @@ those not verified against the Kipple repo, the source is the diary. Related: [D
 - Cause: not the release. A stress run of 300 fresh page loads in CI's WebKit hung 0 times on the release and once on main (the 1.8.0 code). In the hang the browser's first request never started while the server answered in 4 ms.
 - Fix: none to the product. The leg passed on a re-run of the same head, and the stall is named in Kipple #976.
 - Lesson: do not re-run blind and do not fix the product for a stall. Run the same load on the release and on main; a hang on both points at the runner.
+
+## 98. A README line that was fluent and false (2026-12-05)
+
+- Symptom: the rewritten README told people to set a password first because without one "anyone who can reach Kipple can use it" (Kipple #980).
+- Cause: the line matched an older version of the product. Setup asks for a password by default, and a Kipple with no password admits only local and private addresses. The real risk is an unclaimed Kipple: whoever reaches it first can create the account.
+- Fix: three readers checked every claim in the draft against the code before the owner saw it. The line was replaced and five partly true lines were tightened.
+- Lesson: a draft that reads well is not checked. Check each claim against the code.

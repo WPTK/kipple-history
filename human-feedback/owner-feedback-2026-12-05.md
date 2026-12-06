@@ -28,3 +28,10 @@ Rulings are in [DECISIONS.md](../DECISIONS.md) (2026-12-05). His words:
 - Asked for a status twice.
 - "Can you do any of this simultaneously or deploy more workers?" The merge was brought forward so main's CI ran beside the phone walk; the history update and the README and website pictures ran beside it too.
 - Added three items to the plan: update the history repository, update the website with the latest version and any changed screenshots, and get screenshots or GIFs into the README.
+
+**The README, same evening**
+
+- On the two short clips in the README pull request (Kipple #980): "Those readme gifs suck ass, they're pointless. I want some scrolling, theme changing, playing with the starter feed, changing the font, cool stuff. Not deleting a feed, who gives a shit about that?" The clips were dropped; new ones (themes, fonts, layouts, scrolling, starter feeds) were still to be made.
+- On the voice: "Also make the readme sound like a human wrote it, not AI. It doesn't have to be in my voice. Just a human voice". The text was rewritten.
+- On the install section: "Yeah no .env mention or anything, just how to download and install it (like a normal human would, grabbing teh docker, etc etc)." The section was rewritten as one Docker command and the first-run steps, with no environment file or settings table.
+- On editing: "Put it in Claude docs so I can edit it." The rewritten text went into an editable document for him.

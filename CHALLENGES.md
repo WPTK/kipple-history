@@ -859,3 +859,33 @@ those not verified against the Kipple repo, the source is the diary. Related: [D
   web heuristic was removed. An account with no record at all is still treated as upgrading. The other option, recording it in the
   wizard's finish path, would have kept the heuristic and swallowed an upgrade note when someone re-ran setup.
 - Lesson: derive a first-run signal at the moment a first run is knowable, not from state that another flow can fill in earlier.
+
+## 94. A false "new version" notice (2026-12-05)
+
+- Symptom: every open of Kipple 1.8.0 in Safari on an iPhone showed "A new version of Kipple is available" with a Reload button, though nothing had changed (Kipple #967).
+- Cause: 1.8.0 showed the notice whenever the service worker changed and compared no builds. Likely trigger, read in Safari's source and not seen on a device: Safari counts the worker as changed when the server's certificate differs, and two update checks can see different ones.
+- Fix: the notice is removed. A page whose web build differs from the server's reloads itself once per server build, at launch or after 5 minutes away, never where something would be lost. Settings > About shows both builds.
+- Open: whether a certificate change is what replaces the service worker can only be shown on a real iPhone.
+- Lesson: compare the thing the user cares about (the builds), not an event that can fire for other reasons.
+
+## 95. An old Atom bug found at the release gate (2026-12-05)
+
+- Symptom: the release fuzz run failed `FuzzParseFeed` on the 1.8.1 release commit.
+- Cause: the parser library base64-decodes an Atom text construct whose type is binary, and Kipple stored the decoded bytes as text although they are not valid UTF-8. The same input fails on 1.8.0, so the bug was old.
+- Fix: a parser value that is not valid UTF-8 is treated as absent, at the one place the library's strings enter (`dropBinaryText`). Review found that blanking a binary Atom id would change an entry's identity and show a duplicate article after the upgrade, so a second commit leaves the id as it is. The input is kept as a regression seed.
+- Known limit: an Atom entry with binary text and neither an id nor a link gets a new identity once. No such feed is known.
+- Lesson: a failure on a release commit is not always caused by the release. Run the input on the previous release first.
+
+## 96. A WebKit engine fault met by a new test (2026-12-05)
+
+- Symptom: a step of the new `focus-ring.mjs` flow failed in CI's WebKit leg on Linux only. It passed in Chromium and Firefox.
+- Cause: found with a throwaway probe branch that logged where focus went after each key. On Linux, WebKit gives a button focus on a click and then starts Shift+Tab from the element pressed inside the button, so Shift+Tab lands on the same button every time. This is WebKit bug 316027, fixed in the engine on 2026-11-20; the test browser predates the fix. Safari does not focus a button on a click. The probe, a read of the engine's source and a read of Kipple's code agreed.
+- Fix: the flow's helper leaves a control forwards before it comes back. The fault is listed as a known limit in Kipple #976 and is the same on 1.8.0.
+- Lesson: read what the browser did (the focus log) before changing the product.
+
+## 97. A browser stall on the runner, told apart from a fault (2026-12-05)
+
+- Symptom: after the fixes, the WebKit leg timed out once on a flow's first page load, before any check ran.
+- Cause: not the release. A stress run of 300 fresh page loads in CI's WebKit hung 0 times on the release and once on main (the 1.8.0 code). In the hang the browser's first request never started while the server answered in 4 ms.
+- Fix: none to the product. The leg passed on a re-run of the same head, and the stall is named in Kipple #976.
+- Lesson: do not re-run blind and do not fix the product for a stall. Run the same load on the release and on main; a hang on both points at the runner.

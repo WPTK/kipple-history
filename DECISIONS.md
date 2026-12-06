@@ -1130,3 +1130,15 @@ the risk deserves. Revisit only if a real report appears.
 
 - The owner ruled that no P3 is deferred. #420 to #424 (phone header, tabs, menus and back pattern) and #286 (non-standard controls) form a new round 7, phone navigation and controls, designed twice with screenshots shown to the owner before merge; #316 joins round 4 (backend checks, high review).
 - In scope: 47 (P2 4, P3 32, P4 11). Still deferred: #409 and #410 (P4, Fuzz workflow).
+
+## 2026-12-05: 1.8.1, the iPhone Safari problems (owner)
+
+- Scope and name: seven problems met while reading in Safari on an iPhone, in a browser tab. The release is **1.8.1**; the owner did not want to jump to 1.9.0 yet. One pull request for all of it (Kipple #976, closing #965 to #971). CI runs once on the pull request, once on main and once on the tag. The end point is a deployed release, without stopping to ask.
+- Process: wide outside design research before decisions, questions with a recommendation each before the work, one managing session with the other sessions nested under it.
+- A list opens at its newest articles after 5 minutes or more away. An open article keeps the place of the list under it. On a tap to the top the owner said to focus on the list starting at the top, not on the tap.
+- New articles are a count in the list's title bar, not a floating button.
+- Updates are quiet: a real update loads once per server build, with no notice. Settings > About shows the page's build and the server's build.
+- Original link: the article title is a link, plus a site line under the byline.
+- Feed actions: one menu button on rows, the same menu everywhere, ending in Delete feed.
+- Which text: adapt to the feed, then remember. The control is words under the byline. A feed is Automatic, Web page or Feed text.
+- Source: the question pop-ups before the work; see [human-feedback/owner-feedback-2026-12-05.md](human-feedback/owner-feedback-2026-12-05.md) and [diary/2026-12-05.md](diary/2026-12-05.md).

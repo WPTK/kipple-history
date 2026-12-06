@@ -1,0 +1,30 @@
+# Owner feedback, 2026-12-05 (1.8.1)
+
+Rulings are in [DECISIONS.md](../DECISIONS.md) (2026-12-05). His words:
+
+**The problems.** Seven, met while reading on an iPhone in Safari in a normal browser tab, not the installed app:
+
+- Opening Kipple did not show the newest articles without scrolling.
+- The floating "N new articles" button was hard to tap, seemed to do nothing, covered articles and was nearly always there.
+- Every open showed "A new version of Kipple is available" with a Reload button, which was false.
+- There was no easy way from an article to the original page or the site.
+- Deleting a feed was buried. On buried options in general: "we've got to think of something else" than huge menus.
+- The feed text and web page switch always seemed to be on the wrong setting and did not adapt to the site.
+- Some buttons kept a border after a tap that looked like a different shape: "research this and resolve".
+
+**Release and process**
+
+- Name: "I don't want to jump to 1.9.0 yet", so 1.8.1.
+- Wide outside design research before decisions; questions before the work started, with a recommendation each; one managing session with other sessions nested under it; CI not to be run over and over.
+- End point: all the way to a deployed release without stopping to ask.
+
+**Answers to the questions**
+
+- On tap-to-top: "let's just focus on it starting at the top and not so much on the tap to get to the top".
+- The other answers (5 minutes away, a count in the title bar, quiet updates, a linked title, one feed menu, adapt then remember, builds in About, one pull request) are in the 2026-12-05 entry of [DECISIONS.md](../DECISIONS.md).
+
+**During the release evening**
+
+- Asked for a status twice.
+- "Can you do any of this simultaneously or deploy more workers?" The merge was brought forward so main's CI ran beside the phone walk; the history update and the README and website pictures ran beside it too.
+- Added three items to the plan: update the history repository, update the website with the latest version and any changed screenshots, and get screenshots or GIFs into the README.

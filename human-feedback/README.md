@@ -14,3 +14,4 @@ The owner's testing notes and reports, in order.
 | [usage-and-release-2026-10-02-03.md](usage-and-release-2026-10-02-03.md) | Cost and token questions, the instruction files, the account-security decision, UAT and website asks |
 | [owner-feedback-2026-10-04-to-07.md](owner-feedback-2026-10-04-to-07.md) | His words, day by day: product rulings, UI reactions, process and cost rules, release words, corrections to my behaviour and what he asked me to remember |
 | [1.1-hunt-phase3-rules-2026-10-18.md](1.1-hunt-phase3-rules-2026-10-18.md) | The rules he set for the 1.1 Phase 3 sweep |
+| [owner-feedback-2026-12-05.md](owner-feedback-2026-12-05.md) | The seven iPhone Safari problems for 1.8.1, his process asks and his words during the release evening |

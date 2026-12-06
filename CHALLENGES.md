@@ -896,3 +896,10 @@ those not verified against the Kipple repo, the source is the diary. Related: [D
 - Cause: the line matched an older version of the product. Setup asks for a password by default, and a Kipple with no password admits only local and private addresses. The real risk is an unclaimed Kipple: whoever reaches it first can create the account.
 - Fix: three readers checked every claim in the draft against the code before the owner saw it. The line was replaced and five partly true lines were tightened.
 - Lesson: a draft that reads well is not checked. Check each claim against the code.
+
+## 99. Demo clips filmed three times on a misread request (2026-12-05)
+
+- Symptom: two sets of README clips were rejected. The second set spent about seven seconds on the setup feed picker (Kipple #980).
+- Cause: the owner's words "playing with the starter feed" were read as "show the feed picker". He meant the recommended feeds' articles as the content of every clip.
+- Fix: the third set films the ten starter feeds' real articles. The script chooses articles by feed or folder, skips sponsored posts and posts that link to an app store, and marks three feeds read so they stay off camera.
+- Lesson: before filming a demo clip, say in one line what each clip will show and on what content.

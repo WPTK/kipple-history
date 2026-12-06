@@ -35,3 +35,6 @@ Rulings are in [DECISIONS.md](../DECISIONS.md) (2026-12-05). His words:
 - On the voice: "Also make the readme sound like a human wrote it, not AI. It doesn't have to be in my voice. Just a human voice". The text was rewritten.
 - On the install section: "Yeah no .env mention or anything, just how to download and install it (like a normal human would, grabbing teh docker, etc etc)." The section was rewritten as one Docker command and the first-run steps, with no environment file or settings table.
 - On editing: "Put it in Claude docs so I can edit it." The rewritten text went into an editable document for him.
+- On the text he wrote himself: "Made my changes. Make sure nothing looks ungrammatical". Grammar was fixed and nothing was reworded; two lines that were wrong on the facts were changed with a note to him.
+- On one bullet: `Do "No AI Features" and add "yeah, I know. I made it with AI. That doesn't mean I like AI enshittifying everything"`. It went in as written.
+- On the second set of clips: "I meant using the starter feeds to show off the app. Not just a picture of the starter feeds." The clips were filmed again on the starter feeds' real articles.

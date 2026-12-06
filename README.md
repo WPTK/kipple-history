@@ -36,7 +36,7 @@ Start with the synthesis documents, then drop into the sources they link to.
 | [TIMELINE.md](TIMELINE.md) | Dated chronology, hour by hour where it matters, with tags and phases |
 | [MILESTONES.md](MILESTONES.md) | Each release and phase (planning to `v1.0.0-rc.1`): what shipped, what shaped it, size in commits and lines |
 | [MEETINGS.md](MEETINGS.md) | Every decision session: date, type, what was decided, approximate message counts |
-| [CHALLENGES.md](CHALLENGES.md) | Real problems with cause, fix and lesson (98 items) |
+| [CHALLENGES.md](CHALLENGES.md) | Real problems with cause, fix and lesson (99 items) |
 | [parking-lot.md](parking-lot.md) | Deferred ideas, follow-ups with their status, and the owner's standing rules |
 | [DECISIONS.md](DECISIONS.md) | Standing and later decisions, each with its source |
 

@@ -921,3 +921,11 @@ those not verified against the Kipple repo, the source is the diary. Related: [D
 - Cause: the first head went to CI with failures that a local run could not show: a runner that refuses a lockfile, a wider system font and a network download fault. The Phase 0 run also met the download fault once.
 - Fix: the failures were diagnosed together and fixed in one push, not one push per failure.
 - Lesson: the plan's count was a budget, not a promise. A lockfile or a font-dependent check is exactly what a local run misses, so plan one more run for a release that touches CI files.
+
+## 102. A test that waited as long as the app timer it waited for (2026-12-14)
+
+- Symptom: after the 2.0.0 merge, the automatic CI run on main for the release commit was red. One web unit test in `listRefresh.test.tsx` had failed. The same code had passed in the pull request run and in the Release run, and passed on a re-run. About 5 of the 20 CI web runs since 1.8.1 had failed this way.
+- Cause: a fault in the test, not the app. The test waited 3 seconds for a list read that the app deliberately holds back by the same 3 seconds. The test library looks every 50 ms and does not look again when its wait runs out, so on a busy runner the read was missed by a few milliseconds. 80 local runs on 2.0.0 and 1.8.1 had 0 failures.
+- Fix: Kipple #1033, test-only (2 files, +8 and -6). The two exposed waits now last the app's gap plus 2 seconds, and a sweep of every timed wait in the web tests found no others exposed. With a 200 ms delay on the reads that wait for the gap, the old wait failed 6 of 6 runs and the new one passed 6 of 6. Merged as `f97fbc81`.
+- Found on the way: Kipple #1034, a small real fault. A refresh the reader asked for that ended during a fill of an empty list, or a read made on returning to the tab, replaced the list without announcing "List updated" to a screen reader. Fixed in Kipple #1035 and merged as `7ffa4891`. It is on main and not in a release.
+- Lesson: a test wait must not be as long as the app timer it waits for; tie it to the constant with real headroom. Count the automatic run on main after a release merge before calling the release done.

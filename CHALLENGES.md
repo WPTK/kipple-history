@@ -903,3 +903,21 @@ those not verified against the Kipple repo, the source is the diary. Related: [D
 - Cause: the owner's words "playing with the starter feed" were read as "show the feed picker". He meant the recommended feeds' articles as the content of every clip.
 - Fix: the third set films the ten starter feeds' real articles. The script chooses articles by feed or folder, skips sponsored posts and posts that link to an app store, and marks three feeds read so they stay off camera.
 - Lesson: before filming a demo clip, say in one line what each clip will show and on what content.
+
+## 100. The first CI run of the 2.0.0 pull request failed six checks (2026-12-14)
+
+- Symptom: CI on the first head of Kipple #1024 finished red, 6 failed and 18 passed, after 24 minutes. None was a fault in the app.
+- Cause and fix, one by one:
+  - `docker`: the branch had added an actions lockfile made in a way that leaves out the actions used inside the repository's own composite actions, and the runner refuses those. The documented fix changes how the workflows call them, and how a tag run treats the reusable CI workflow under a lockfile is not documented and cannot be tried before a real tag. The lockfile, its verify step and its section in the releasing guide were removed from the release. It goes in as its own CI change.
+  - `links`: a dead address in a font's own copyright line in the third-party notices. Added to the link checker's ignore list with the reason.
+  - `go test (rest-b)` and `go`: the runner could not download a module from the Go proxy. No change; the same fault had hit the Phase 0 run.
+  - Browser UAT, WebKit and Chromium, Feed health title at 320 px: the new check wanted the whole title in 128 px, and the runner's system font is wider than the development machine's. At 375 px it still wants the whole title. At 320 px it now checks what does not depend on the font. The app is unchanged.
+  - Browser UAT, Chromium, a digest flow on a phone: not from this branch. The same check failed in two nightly runs on the 1.8.1 code. The flow cleared the remembered list place while the old list page was still open, and that page could write it back as it closed. Shown by adding a late scroll to the old flow. The new setup leaves the list first, waits for its setting, then clears the place, and fails with a setup message if either is wrong. The check itself is unchanged.
+- Lesson: before blaming a release, run the same check on the previous release's code. Four of the six were not caused by the release.
+
+## 101. Five remote CI runs where three were planned (2026-12-14)
+
+- Symptom: the plan counted three remote CI runs for 2.0.0: the Phase 0 pull request, the release pull request and the tag. The release used five: the Phase 0 pull request, the push run on main after its merge, the first release pull request head (red), the second head (green, all 24 checks) and the tag run.
+- Cause: the first head went to CI with failures that a local run could not show: a runner that refuses a lockfile, a wider system font and a network download fault. The Phase 0 run also met the download fault once.
+- Fix: the failures were diagnosed together and fixed in one push, not one push per failure.
+- Lesson: the plan's count was a budget, not a promise. A lockfile or a font-dependent check is exactly what a local run misses, so plan one more run for a release that touches CI files.

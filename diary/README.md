@@ -58,3 +58,4 @@ Each entry also records models used and token or plan usage where I can see it.
 - [2026-10-27](2026-10-27.md): the G4 UAT failure traced to a flawed test premise, the 1.6.0 gates, 1.6.0 tagged and deployed.
 - [2026-10-28](2026-10-28.md): the kipple.cc copy pass for 1.6; the website no longer names a version.
 - [2026-12-05](2026-12-05.md): the seven iPhone Safari problems and the owner's rulings for 1.8.1, seven review rounds, two failures on the release commit (WebKit engine fault, old Atom fuzz find), a runner stall told apart by a stress run, #976 merged, then the tag, the Release and the deploy, and the README rewrite to its merge (#980, 23:37).
+- [2026-12-14](2026-12-14.md): the gap since 2026-12-05 and the 2.0.0 release: one big release without environment variables, the feed parser on 1.7.0, six failed checks on the first CI run, five CI runs for three planned, released and deployed.

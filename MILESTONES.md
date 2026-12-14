@@ -502,3 +502,12 @@ closed 2026-10-05) shipped, and the roadmap items now live in issue #207 and mil
 - Gates on the tagged commit: tests, multi-arch image, scan, smoke test and signature all green. The phone-size release walk (five iPhone sizes, both orientations, WebKit) found six findings, one P2 and five P3, none new above P3.
 - Size: 173 files changed, 11,774 insertions and 1,558 deletions. 19 follow-up issues (Kipple #981 to #999) in the milestone "Follow-ups from 1.8.1".
 - See [diary/2026-12-05.md](diary/2026-12-05.md).
+
+## `v2.0.0` (2026-12-14 about 06:30 ET, `7b917b24`, release pull request Kipple #1024, schema 25)
+
+- What shipped: Kipple no longer reads environment variables. The listen address and data folder are two command-line flags (`--listen`, `--data`) and every other setting is in the app. The feed parser moved to gofeed 1.7.0. Small lead pictures were reworked, and the release adds a settings search, one shared feed menu, a customizable sidebar and a reworked Stats screen, plus seven themes and nine reading fonts. 36 issues (#981 to #1020) and nine dependency updates. No database migration (schema 25).
+- Released and deployed on 2026-12-14: tag `v2.0.0`, release workflow green in 16 minutes, GitHub Release published and marked Latest after cosign verified the image digest, the image tag and the software bill of materials, then deployed to the server by signed image digest. Healthy, 0 errors in the log. Rollback is the 1.8.1 image by digest on the same database.
+- What shaped it: the owner's ruling for one big release (2026-12-12); a gate review of 35 findings that found one blocker; the parser move kept article identity so articles are not brought in again as new; the first CI run of the release pull request failed six checks, none a fault in the app, and the release needed five remote CI runs where three were planned. See [CHALLENGES.md](CHALLENGES.md) items 100 and 101 and [DECISIONS.md](DECISIONS.md) (2026-12-14).
+- Gates on the release head: Go tests twice, fuzz, web tests (3,190), script tests (135), starter feeds, browser flows (Chromium 76 of 76, WebKit 15 of 15, Firefox 3 of 3) and 24 of 24 CI checks.
+- Size: 446 files changed, 20,594 insertions and 4,758 deletions from the 1.8.1 code; about 64 percent of the added lines are tests, test data and browser flows.
+- See [diary/2026-12-14.md](diary/2026-12-14.md).

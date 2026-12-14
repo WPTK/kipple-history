@@ -1142,3 +1142,14 @@ the risk deserves. Revisit only if a real report appears.
 - Feed actions: one menu button on rows, the same menu everywhere, ending in Delete feed.
 - Which text: adapt to the feed, then remember. The control is words under the byline. A feed is Automatic, Web page or Feed text.
 - Source: the question pop-ups before the work; see [human-feedback/owner-feedback-2026-12-05.md](human-feedback/owner-feedback-2026-12-05.md) and [diary/2026-12-05.md](diary/2026-12-05.md).
+
+## 2026-12-14: 2.0.0 (owner)
+
+- One big release, 2.0.0, for the 36 open issues and the dependency updates. A major version, because Kipple no longer reads environment variables (ruled 2026-12-12).
+- The feed parser moves to gofeed 1.7.0. Moving to the parser's version 2 was evaluated and put off; it is tracked separately. The condition for moving was that article identity stays the same on every test feed, and the security review is clean.
+- Kipple fixes upgrade side effects itself, without involving the person running it. A notice only for what cannot be prevented.
+- No content-matching safety net for articles that come in once more after the upgrade. The cases are rare forms of feed and are named in the release notes. Kipple does not match articles by title and date.
+- The 1.x variable bridge (refusing a start that still sets the old data folder or address, and copying old tuning and logging variables into Settings once) is deprecated in 2.0.0 and ends in 3.0.0. It shipped without a separate 1.9.0 notice release: this is a recorded exception to the deprecation rule.
+- The actions lockfile moved to its own change after the release. It does not ship in 2.0.0, because how a tag run treats the reusable workflow under a lockfile cannot be tried before a real tag, and the standing rule is that a lockfile goes in as its own CI change, not as a release's side work. The work is kept on a branch.
+- Ship everything else on the list, including seven themes and nine fonts.
+- Source: the owner's answers during the 2.0.0 work; see [diary/2026-12-14.md](diary/2026-12-14.md).
